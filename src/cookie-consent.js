@@ -503,13 +503,14 @@ import locales from './locales.js'
 					min-width: 0;
 				}
 
-				.cookie-consent-modal h3 {
+				.cookie-consent-title {
 					font-size: 18px;
+					font-weight: 700;
 					margin-top: 0;
 					margin-bottom: 16px;
 				}
 
-				.cookie-consent[data-layout="bar"] .cookie-consent-intro-content h3 {
+				.cookie-consent[data-layout="bar"] .cookie-consent-intro-content .cookie-consent-title {
 					margin-bottom: 2px;
 				}
 
@@ -845,7 +846,6 @@ import locales from './locales.js'
 						margin-right: 0;
 					}
 
-					.cookie-consent-btn-accept { min-height: 50px }
 					.cookie-consent-manage { padding: 15px 20px; }
 					.cookie-consent-options { padding: 0; }
 				}
@@ -856,7 +856,7 @@ import locales from './locales.js'
 					<div class="cookie-consent-modal" style="border: 1px solid ${options.color.modalBorder}; background-color: ${options.color.modalBackground};">
 						<div class="cookie-consent-intro">
 							<div class="cookie-consent-intro-content">
-								<h3 style="color: ${options.color.titleColor}">${options.text.modalTitle}</h3>
+								<div class="cookie-consent-title" style="color: ${options.color.titleColor}">${options.text.modalTitle}</div>
 								<p>${this.replace(options.text.noticeText, {cookiesPolicyLink: options.cookiesPolicyLink})}</p>
 							</div>
 							<div class="cookie-consent-btn" id="cookie-consent-btn">
@@ -867,7 +867,7 @@ import locales from './locales.js'
 							<div id="cookie-manage-cookies" style="display: none;">
 								<div class="cookie-consent-cookie-consent-manage">
 									<div id="cookie-privacy">
-										<h3 style="color: ${options.color.titleColor}; margin-top: 16px" id="cookie-privacy-title">${options.text.privacyTitle}</h3>
+										<div class="cookie-consent-title" style="color: ${options.color.titleColor}; margin-top: 16px" id="cookie-privacy-title">${options.text.privacyTitle}</div>
 										<p id="cookie-privacy-text-definition">${options.text.privacyTextDefinition}</p>
 										<p id="cookie-privacy-text-instructions">${options.text.privacyTextInstructions}</p>
 									</div>

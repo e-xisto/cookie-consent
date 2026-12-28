@@ -5,6 +5,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [3.1.3] - 2026/12/28
+
+### Changed
+
+- Banner titles are now `<div class="cookie-consent-title">` instead of `<h3>`, so they no longer alter the heading outline (SEO) of the host page. Custom CSS targeting `.cookie-consent-modal h3` must use `.cookie-consent-title`
+- README: CDN examples point to the current version and `CookieConsent.openPopup()` is documented
+
+### Fixed
+
+- On mobile, the accept buttons are no longer taller than the rest: all banner buttons now have the same height (38px)
+
+---
+
 ## [3.1.2] - 2026/10/27
 
 ### Changed

@@ -15,6 +15,7 @@ Lightweight cookie consent banner with Google Consent Mode v2, GTM integration, 
 - [API](#api)
   - [`CookieConsent.config(options)`](#cookieconsentconfigoptions)
   - [`CookieConsent.checkCookie(category, callback)`](#cookieconsentcheckcookiecategory-callback)
+  - [`CookieConsent.openPopup()`](#cookieconsentopenpopup)
 - [Configuration reference](#configuration-reference)
   - [Layout](#layout)
   - [Position](#position)
@@ -32,7 +33,7 @@ Lightweight cookie consent banner with Google Consent Mode v2, GTM integration, 
 ```html
 <head>
   <!-- 1. Load the script -->
-  <script src="https://cdn.jsdelivr.net/gh/e-xisto/cookie-consent@v3.0.0/dist/cookie-consent.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/e-xisto/cookie-consent@v3.1.3/dist/cookie-consent.js"></script>
 
   <!-- 2. Call config() — the banner opens automatically on the first visit -->
   <script>
@@ -55,7 +56,7 @@ The banner is shown only when the user has not yet given their consent. On subse
 Drop-in for any integration. Supports all 8 languages via the `locale` option.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/e-xisto/cookie-consent@v3.0.0/dist/cookie-consent.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/e-xisto/cookie-consent@v3.1.3/dist/cookie-consent.js"></script>
 ```
 
 ### Per-locale build (~29 KB)
@@ -63,7 +64,7 @@ Drop-in for any integration. Supports all 8 languages via the `locale` option.
 Use this when only one language is needed. The locale is already embedded — no need to set `locale` in `config()`.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/e-xisto/cookie-consent@v3.0.0/dist/cookie-consent.es.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/e-xisto/cookie-consent@v3.1.3/dist/cookie-consent.es.js"></script>
 ```
 
 Available locale files: `cookie-consent.en.js`, `cookie-consent.es.js`, `cookie-consent.de.js`, `cookie-consent.fr.js`, `cookie-consent.ca.js`, `cookie-consent.it.js`, `cookie-consent.nl.js`, `cookie-consent.pt.js`.
@@ -181,6 +182,16 @@ Returns `true` if consent was already granted, `false` otherwise.
 
 Available categories: [`strictlyNecessaryCookies`](#cookie-categories), [`functionalityCookies`](#cookie-categories), [`trackingCookies`](#cookie-categories), [`targetingCookies`](#cookie-categories).
 
+### `CookieConsent.openPopup()`
+
+Opens the banner again so users can review or change their choice at any time. Typically used for a "Manage cookies" link in the footer:
+
+```html
+<button type="button" onclick="CookieConsent.openPopup()">Manage cookies</button>
+```
+
+Call it after `config()`. The previously accepted categories appear already switched on in the preferences panel. It does nothing if the banner is already open, or if a bot is detected and [`hideFromBots`](#hidefrombots) is enabled.
+
 ---
 
 ## Configuration reference
@@ -266,7 +277,7 @@ CookieConsent.config({
 | Key | Default | Applies to |
 |---|---|---|
 | `textColor` | `#6B7280` | Body text |
-| `titleColor` | `black` | Modal headings |
+| `titleColor` | `black` | Modal titles |
 | `linkColor` | `black` | Links in notice text |
 | `modalBackground` | `white` | Banner background |
 | `modalBorder` | `white` | Banner border |
